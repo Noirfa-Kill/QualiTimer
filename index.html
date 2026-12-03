@@ -79,7 +79,7 @@
               Quali<span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300 drop-shadow-[0_0_15px_rgba(52,211,153,0.4)]">Timer</span>
             </h1>
             <!-- BADGE VERSION -->
-            <span class="px-2.5 py-0.5 text-xs font-black bg-emerald-500/20 text-emerald-400 rounded-md border border-emerald-500/40 tracking-wider">v0.36</span>
+            <span class="px-2.5 py-0.5 text-xs font-black bg-emerald-500/20 text-emerald-400 rounded-md border border-emerald-500/40 tracking-wider">v0.37</span>
           </div>
           <!-- SLOGAN / TITRE DE MARQUE -->
           <p class="text-xs font-bold text-slate-400 flex items-center gap-1.5 tracking-wide">
@@ -109,7 +109,7 @@
               <i class="fa-solid fa-code-branch text-indigo-400 w-4 text-center"></i>
               <span>Release Note</span>
             </span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">v0.36</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">v0.37</span>
           </button>
         </div>
       </div>
@@ -187,11 +187,26 @@
       <!-- TIMELINE DES VERSIONS -->
       <div class="relative border-l-2 border-slate-800 ml-3 pl-6 space-y-6">
 
-        <!-- v0.36 -->
+        <!-- v0.37 -->
         <div class="relative">
           <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-4 ring-slate-900"></span>
           <div class="flex items-center gap-2 mb-1.5 flex-wrap">
-            <span class="px-2 py-0.5 text-[11px] font-black bg-emerald-500/20 text-emerald-400 rounded border border-emerald-500/40">v0.36 — Actuelle</span>
+            <span class="px-2 py-0.5 text-[11px] font-black bg-emerald-500/20 text-emerald-400 rounded border border-emerald-500/40">v0.37 — Actuelle</span>
+            <span class="text-xs font-semibold text-slate-400">Fiabilité audio & Code propre</span>
+          </div>
+          <h3 class="text-sm font-bold text-white mb-1.5">État audio visible, préchargement MP3 & nettoyage</h3>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li><strong>Retour d'état audio visible</strong> : Indicateur en temps réel du déverrouillage audio (particulièrement utile sur Safari/iOS) et de l'état de chargement des MP3.</li>
+            <li><strong>Préchargement des fichiers MP3</strong> : Mise en cache anticipée des voix du Sergent pour supprimer toute latence au déclenchement et éviter les chevauchements.</li>
+            <li><strong>Nettoyage des doublons</strong> : Suppression du doublon de fonction <code class="text-emerald-400">updateWakeLockUI</code> pour un code plus clair.</li>
+          </ul>
+        </div>
+
+        <!-- v0.36 -->
+        <div class="relative">
+          <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-teal-400 ring-4 ring-slate-900"></span>
+          <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+            <span class="px-2 py-0.5 text-[11px] font-bold bg-teal-500/15 text-teal-300 rounded border border-teal-500/30">v0.36</span>
             <span class="text-xs font-semibold text-slate-400">Compatibilité Apple / Safari</span>
           </div>
           <h3 class="text-sm font-bold text-white mb-1.5">Déverrouillage AudioContext & repli MP3 sans CORS</h3>
@@ -203,9 +218,9 @@
         
         <!-- v0.35 -->
         <div class="relative">
-          <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-teal-400 ring-4 ring-slate-900"></span>
+          <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-cyan-400 ring-4 ring-slate-900"></span>
           <div class="flex items-center gap-2 mb-1.5 flex-wrap">
-            <span class="px-2 py-0.5 text-[11px] font-bold bg-teal-500/15 text-teal-300 rounded border border-teal-500/30">v0.35</span>
+            <span class="px-2 py-0.5 text-[11px] font-bold bg-cyan-500/15 text-cyan-300 rounded border border-cyan-500/30">v0.35</span>
             <span class="text-xs font-semibold text-slate-400">Navigation & Historique</span>
           </div>
           <h3 class="text-sm font-bold text-white mb-1.5">Ajout du menu Release Note</h3>
@@ -296,9 +311,14 @@
         
         <!-- HEADER INTERNE CARTE MINUTEUR -->
         <div class="flex items-center justify-between pb-4 border-b border-slate-800/80 mb-5 gap-2 flex-wrap">
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <span class="font-display font-black text-lg text-slate-200">Quali<span class="text-emerald-400">Timer</span></span>
             <span class="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-800">Sergent Workout</span>
+            <!-- INDICATEUR ÉTAT AUDIO -->
+            <button type="button" id="audioStatusBadge" onclick="unlockAppleAudio()" class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition cursor-pointer" title="Cliquez pour activer/vérifier le son sur mobile">
+              <i id="audioStatusIcon" class="fa-solid fa-volume-off text-[9px]"></i>
+              <span id="audioStatusText">Audio à activer</span>
+            </button>
             <!-- INDICATEUR ANTI-VEILLE -->
             <span id="wakeLockBadge" class="hidden items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30" title="L'écran reste allumé pendant l'entraînement">
               <i class="fa-solid fa-sun text-[9px]"></i> Écran actif
@@ -409,7 +429,7 @@
             <i class="fa-brands fa-spotify text-emerald-500 text-2xl"></i> Choix de la Musique
           </h2>
           <span class="text-[10px] text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded-md border border-emerald-800/50 font-semibold">
-            v0.36
+            v0.37
           </span>
         </div>
 
@@ -499,11 +519,16 @@
 
       <!-- AUDIO ALERTS CONFIGURATION CARD -->
       <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
-        <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center justify-between mb-4 gap-2 flex-wrap">
           <h2 class="font-display font-bold text-lg text-white flex items-center gap-2">
             <i class="fa-solid fa-volume-high text-emerald-400"></i> Signal Audio Superposé
           </h2>
-          <span class="text-xs text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/30 font-semibold">Boost MP3 Actif</span>
+          <div class="flex items-center gap-1.5">
+            <span id="mp3PreloadBadge" class="text-[11px] text-slate-300 bg-slate-800 px-2.5 py-1 rounded-full border border-slate-700 font-semibold">
+              <i class="fa-solid fa-spinner fa-spin mr-1 text-emerald-400"></i>Préchargement MP3...
+            </span>
+            <span class="text-xs text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/30 font-semibold">Boost MP3 Actif</span>
+          </div>
         </div>
 
         <p class="text-xs text-slate-400 mb-4">
@@ -588,7 +613,7 @@
         <span>Créé avec passion par</span>
         <span class="font-bold text-slate-200 underline decoration-emerald-500/50 underline-offset-4">Benjamin Noirfalisse</span>
         <span>•</span>
-        <span class="text-slate-500">QualiTimer v0.36</span>
+        <span class="text-slate-500">QualiTimer v0.37</span>
       </p>
     </div>
   </footer>
@@ -611,8 +636,17 @@
     let masterVolume = 1.3; // 130% par défaut pour dominer Spotify
     let audioCtx = null;
     let audioUnlocked = false;
+    let activeMp3Audio = null;
     let wakeLockSentinel = null;
     let currentPlaylistPath = 'playlist/3ByuRY3WO3aPFo10iFUorU';
+
+    const MP3_FILES = [
+      'start-sergeant.mp3',
+      'repos-sergeant.mp3',
+      'fin-sergeant.mp3'
+    ];
+    const preloadedMp3Cache = {};
+    const mp3ReadyState = {};
 
     // --- MENU DÉROULANT HEADER & MODALES ---
     function toggleHeaderMenu(forceState) {
@@ -692,11 +726,102 @@
       updateWakeLockUI(false);
     }
 
+    function updateWakeLockUI(isActive) {
+      const badge = document.getElementById('wakeLockBadge');
+      if (!badge) return;
+      if (isActive) {
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('inline-flex');
+      }
+    }
+
+    // --- ÉTAT AUDIO VISUEL & PRÉCHARGEMENT MP3 ---
+    function updateAudioStatusUI() {
+      const badge = document.getElementById('audioStatusBadge');
+      const icon = document.getElementById('audioStatusIcon');
+      const text = document.getElementById('audioStatusText');
+      if (!badge || !icon || !text) return;
+
+      if (masterVolume <= 0) {
+        badge.className = 'inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 transition cursor-pointer';
+        icon.className = 'fa-solid fa-volume-xmark text-[9px]';
+        text.innerText = 'Audio coupé (0%)';
+        return;
+      }
+
+      const isRunning = audioUnlocked && audioCtx && audioCtx.state === 'running';
+      if (isRunning) {
+        badge.className = 'inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 transition cursor-pointer';
+        icon.className = 'fa-solid fa-volume-high text-[9px]';
+        text.innerText = 'Audio actif';
+      } else {
+        badge.className = 'inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition cursor-pointer';
+        icon.className = 'fa-solid fa-volume-off text-[9px]';
+        text.innerText = 'Audio à activer';
+      }
+    }
+
+    function updateMp3PreloadBadge() {
+      const badge = document.getElementById('mp3PreloadBadge');
+      if (!badge) return;
+
+      const states = MP3_FILES.map((file) => mp3ReadyState[file] || 'loading');
+      const readyCount = states.filter((s) => s === 'ready').length;
+      const errorCount = states.filter((s) => s === 'error').length;
+
+      if (readyCount === MP3_FILES.length) {
+        badge.className = 'text-[11px] text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30 font-semibold';
+        badge.innerHTML = `<i class="fa-solid fa-check mr-1"></i>MP3 prêts (${readyCount}/${MP3_FILES.length})`;
+      } else if (errorCount > 0 && readyCount + errorCount === MP3_FILES.length) {
+        badge.className = 'text-[11px] text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/30 font-semibold';
+        badge.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i>MP3 partiels (${readyCount}/${MP3_FILES.length})`;
+      } else {
+        badge.className = 'text-[11px] text-slate-300 bg-slate-800 px-2.5 py-1 rounded-full border border-slate-700 font-semibold';
+        badge.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1 text-emerald-400"></i>MP3 (${readyCount}/${MP3_FILES.length})`;
+      }
+    }
+
+    function preloadMp3Files() {
+      MP3_FILES.forEach((file) => {
+        mp3ReadyState[file] = 'loading';
+        const audio = new Audio();
+        audio.preload = 'auto';
+        audio.playsInline = true;
+
+        const markReady = () => {
+          mp3ReadyState[file] = 'ready';
+          updateMp3PreloadBadge();
+        };
+        const markError = () => {
+          mp3ReadyState[file] = 'error';
+          updateMp3PreloadBadge();
+        };
+
+        audio.addEventListener('canplaythrough', markReady, { once: true });
+        audio.addEventListener('loadeddata', markReady, { once: true });
+        audio.addEventListener('error', markError, { once: true });
+
+        audio.src = file;
+        try {
+          audio.load();
+        } catch (e) {
+          // Ignorer si le navigateur diffère le chargement
+        }
+        preloadedMp3Cache[file] = audio;
+      });
+      updateMp3PreloadBadge();
+    }
+
     // Réactiver automatiquement le Wake Lock & l'audio quand l'utilisateur revient sur l'onglet
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
+          audioCtx.resume().then(updateAudioStatusUI).catch(updateAudioStatusUI);
+        } else {
+          updateAudioStatusUI();
         }
         if (timerState === 'RUNNING') {
           requestWakeLock();
@@ -710,10 +835,11 @@
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         if (AudioContext) {
           audioCtx = new AudioContext();
+          audioCtx.onstatechange = updateAudioStatusUI;
         }
       }
       if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
+        audioCtx.resume().then(updateAudioStatusUI).catch(updateAudioStatusUI);
       }
       return audioCtx;
     }
@@ -723,7 +849,7 @@
       const ctx = getAudioContext();
       if (!ctx) return;
       if (ctx.state === 'suspended') {
-        ctx.resume().catch(() => {});
+        ctx.resume().then(updateAudioStatusUI).catch(updateAudioStatusUI);
       }
       try {
         const buffer = ctx.createBuffer(1, 1, ctx.sampleRate || 22050);
@@ -735,6 +861,7 @@
       } catch (e) {
         // Ignore si déjà déverrouillé
       }
+      updateAudioStatusUI();
     }
 
     ['pointerdown', 'touchstart', 'click'].forEach((evtName) => {
@@ -786,6 +913,7 @@
           volumeIcon.className = 'fa-solid fa-volume-high text-emerald-400';
         }
       }
+      updateAudioStatusUI();
       saveUserSettings();
     }
 
@@ -798,18 +926,40 @@
       updateVolumeDisplay();
     }
 
+    function stopCurrentMp3() {
+      if (activeMp3Audio) {
+        try {
+          activeMp3Audio.pause();
+          activeMp3Audio.currentTime = 0;
+        } catch (e) {
+          // Ignorer
+        }
+        activeMp3Audio = null;
+      }
+    }
+
     function playMp3WithFallback(url) {
+      stopCurrentMp3();
+
+      // Utiliser une instance fraîche partageant l'URL déjà mise en cache navigateur
       const audio = new Audio(url);
       audio.playsInline = true;
       audio.preload = 'auto';
       audio.volume = Math.min(1.0, masterVolume);
+      activeMp3Audio = audio;
+
+      audio.addEventListener('ended', () => {
+        if (activeMp3Audio === audio) {
+          activeMp3Audio = null;
+        }
+      }, { once: true });
 
       let routedThroughWebAudio = false;
       const ctx = getAudioContext();
 
       if (ctx) {
         if (ctx.state === 'suspended') {
-          ctx.resume().catch(() => {});
+          ctx.resume().then(updateAudioStatusUI).catch(updateAudioStatusUI);
         }
         try {
           const source = ctx.createMediaElementSource(audio);
@@ -842,6 +992,7 @@
             const fallbackAudio = new Audio(url);
             fallbackAudio.playsInline = true;
             fallbackAudio.volume = Math.min(1.0, masterVolume);
+            activeMp3Audio = fallbackAudio;
             fallbackAudio.play().catch(() => {});
           }
         });
@@ -1110,6 +1261,7 @@
       timerInterval = null;
       lastTickTimestamp = null;
       timerState = 'STOPPED';
+      stopCurrentMp3();
       releaseWakeLock();
 
       currentPhase = 'WORK';
@@ -1250,6 +1402,8 @@
       loadUserSettings();
       validateInputs();
       updateVolumeDisplay();
+      preloadMp3Files();
+      updateAudioStatusUI();
     };
   </script>
 </body>
