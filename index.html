@@ -79,7 +79,7 @@
               Quali<span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300 drop-shadow-[0_0_15px_rgba(52,211,153,0.4)]">Timer</span>
             </h1>
             <!-- BADGE VERSION -->
-            <span class="px-2.5 py-0.5 text-xs font-black bg-emerald-500/20 text-emerald-400 rounded-md border border-emerald-500/40 tracking-wider">v0.35</span>
+            <span class="px-2.5 py-0.5 text-xs font-black bg-emerald-500/20 text-emerald-400 rounded-md border border-emerald-500/40 tracking-wider">v0.36</span>
           </div>
           <!-- SLOGAN / TITRE DE MARQUE -->
           <p class="text-xs font-bold text-slate-400 flex items-center gap-1.5 tracking-wide">
@@ -109,7 +109,7 @@
               <i class="fa-solid fa-code-branch text-indigo-400 w-4 text-center"></i>
               <span>Release Note</span>
             </span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">v0.35</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">v0.36</span>
           </button>
         </div>
       </div>
@@ -186,12 +186,26 @@
 
       <!-- TIMELINE DES VERSIONS -->
       <div class="relative border-l-2 border-slate-800 ml-3 pl-6 space-y-6">
-        
-        <!-- v0.35 -->
+
+        <!-- v0.36 -->
         <div class="relative">
           <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-4 ring-slate-900"></span>
           <div class="flex items-center gap-2 mb-1.5 flex-wrap">
-            <span class="px-2 py-0.5 text-[11px] font-black bg-emerald-500/20 text-emerald-400 rounded border border-emerald-500/40">v0.35 — Actuelle</span>
+            <span class="px-2 py-0.5 text-[11px] font-black bg-emerald-500/20 text-emerald-400 rounded border border-emerald-500/40">v0.36 — Actuelle</span>
+            <span class="text-xs font-semibold text-slate-400">Compatibilité Apple / Safari</span>
+          </div>
+          <h3 class="text-sm font-bold text-white mb-1.5">Déverrouillage AudioContext & repli MP3 sans CORS</h3>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li><strong>Déverrouillage tactile iOS/Safari</strong> : Lecture d'un buffer silencieux lors des gestes utilisateur pour éviter le blocage audio pendant les transitions automatiques.</li>
+            <li><strong>Repli audio MP3 fiable</strong> : Suppression de <code class="text-emerald-400">crossOrigin</code> sur les fichiers MP3 et repli direct sur <code class="text-emerald-400">audio.play()</code> si le graphe Web Audio échoue sous Safari.</li>
+          </ul>
+        </div>
+        
+        <!-- v0.35 -->
+        <div class="relative">
+          <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-teal-400 ring-4 ring-slate-900"></span>
+          <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+            <span class="px-2 py-0.5 text-[11px] font-bold bg-teal-500/15 text-teal-300 rounded border border-teal-500/30">v0.35</span>
             <span class="text-xs font-semibold text-slate-400">Navigation & Historique</span>
           </div>
           <h3 class="text-sm font-bold text-white mb-1.5">Ajout du menu Release Note</h3>
@@ -203,9 +217,9 @@
 
         <!-- v0.34 -->
         <div class="relative">
-          <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-teal-400 ring-4 ring-slate-900"></span>
+          <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-indigo-400 ring-4 ring-slate-900"></span>
           <div class="flex items-center gap-2 mb-1.5 flex-wrap">
-            <span class="px-2 py-0.5 text-[11px] font-bold bg-teal-500/15 text-teal-300 rounded border border-teal-500/30">v0.34</span>
+            <span class="px-2 py-0.5 text-[11px] font-bold bg-indigo-500/15 text-indigo-300 rounded border border-indigo-500/30">v0.34</span>
             <span class="text-xs font-semibold text-slate-400">Retours terrain & Performance mobile</span>
           </div>
           <h3 class="text-sm font-bold text-white mb-1.5">Boost Audio MP3 & Anti-veille téléphone</h3>
@@ -218,9 +232,9 @@
 
         <!-- v0.33 -->
         <div class="relative">
-          <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-indigo-400 ring-4 ring-slate-900"></span>
+          <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-purple-400 ring-4 ring-slate-900"></span>
           <div class="flex items-center gap-2 mb-1.5 flex-wrap">
-            <span class="px-2 py-0.5 text-[11px] font-bold bg-indigo-500/15 text-indigo-300 rounded border border-indigo-500/30">v0.33</span>
+            <span class="px-2 py-0.5 text-[11px] font-bold bg-purple-500/15 text-purple-300 rounded border border-purple-500/30">v0.33</span>
             <span class="text-xs font-semibold text-slate-400">Identité & Audio personnalisé</span>
           </div>
           <h3 class="text-sm font-bold text-white mb-1.5">Le Thème & Le Mode « Sergent »</h3>
@@ -395,7 +409,7 @@
             <i class="fa-brands fa-spotify text-emerald-500 text-2xl"></i> Choix de la Musique
           </h2>
           <span class="text-[10px] text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded-md border border-emerald-800/50 font-semibold">
-            v0.35
+            v0.36
           </span>
         </div>
 
@@ -574,7 +588,7 @@
         <span>Créé avec passion par</span>
         <span class="font-bold text-slate-200 underline decoration-emerald-500/50 underline-offset-4">Benjamin Noirfalisse</span>
         <span>•</span>
-        <span class="text-slate-500">QualiTimer v0.35</span>
+        <span class="text-slate-500">QualiTimer v0.36</span>
       </p>
     </div>
   </footer>
@@ -596,6 +610,7 @@
     let totalElapsedSeconds = 0;
     let masterVolume = 1.3; // 130% par défaut pour dominer Spotify
     let audioCtx = null;
+    let audioUnlocked = false;
     let wakeLockSentinel = null;
     let currentPlaylistPath = 'playlist/3ByuRY3WO3aPFo10iFUorU';
 
@@ -677,36 +692,58 @@
       updateWakeLockUI(false);
     }
 
-    function updateWakeLockUI(isActive) {
-      const badge = document.getElementById('wakeLockBadge');
-      if (!badge) return;
-      if (isActive) {
-        badge.classList.remove('hidden');
-        badge.classList.add('inline-flex');
-      } else {
-        badge.classList.add('hidden');
-        badge.classList.remove('inline-flex');
-      }
-    }
-
-    // Réactiver automatiquement le Wake Lock quand l'utilisateur revient sur l'onglet
+    // Réactiver automatiquement le Wake Lock & l'audio quand l'utilisateur revient sur l'onglet
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && timerState === 'RUNNING') {
-        requestWakeLock();
-        tick();
+      if (document.visibilityState === 'visible') {
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        if (timerState === 'RUNNING') {
+          requestWakeLock();
+          tick();
+        }
       }
     });
 
     function getAudioContext() {
       if (!audioCtx) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContext();
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
       }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
       }
       return audioCtx;
     }
+
+    // Déverrouillage explicite sur geste utilisateur (crucial sur iOS / iPadOS Safari)
+    function unlockAppleAudio() {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      try {
+        const buffer = ctx.createBuffer(1, 1, ctx.sampleRate || 22050);
+        const source = ctx.createBufferSource();
+        source.buffer = buffer;
+        source.connect(ctx.destination);
+        source.start(0);
+        audioUnlocked = true;
+      } catch (e) {
+        // Ignore si déjà déverrouillé
+      }
+    }
+
+    ['pointerdown', 'touchstart', 'click'].forEach((evtName) => {
+      document.addEventListener(evtName, () => {
+        if (!audioUnlocked || (audioCtx && audioCtx.state === 'suspended')) {
+          unlockAppleAudio();
+        }
+      }, { passive: true });
+    });
 
     function loadSpotifyEmbed(uriOrPath) {
       let embedPath = uriOrPath;
@@ -761,42 +798,68 @@
       updateVolumeDisplay();
     }
 
+    function playMp3WithFallback(url) {
+      const audio = new Audio(url);
+      audio.playsInline = true;
+      audio.preload = 'auto';
+      audio.volume = Math.min(1.0, masterVolume);
+
+      let routedThroughWebAudio = false;
+      const ctx = getAudioContext();
+
+      if (ctx) {
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        try {
+          const source = ctx.createMediaElementSource(audio);
+          const gainNode = ctx.createGain();
+          gainNode.gain.value = masterVolume * 2.2;
+
+          const compressor = ctx.createDynamicsCompressor();
+          compressor.threshold.setValueAtTime(-6, ctx.currentTime);
+          compressor.knee.setValueAtTime(12, ctx.currentTime);
+          compressor.ratio.setValueAtTime(8, ctx.currentTime);
+          compressor.attack.setValueAtTime(0.003, ctx.currentTime);
+          compressor.release.setValueAtTime(0.25, ctx.currentTime);
+
+          source.connect(gainNode);
+          gainNode.connect(compressor);
+          compressor.connect(ctx.destination);
+          audio.volume = 1.0;
+          routedThroughWebAudio = true;
+        } catch (webAudioErr) {
+          routedThroughWebAudio = false;
+          audio.volume = Math.min(1.0, masterVolume);
+        }
+      }
+
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Repli direct sans WebAudio si Safari bloque le graphe média
+          if (routedThroughWebAudio) {
+            const fallbackAudio = new Audio(url);
+            fallbackAudio.playsInline = true;
+            fallbackAudio.volume = Math.min(1.0, masterVolume);
+            fallbackAudio.play().catch(() => {});
+          }
+        });
+      }
+    }
+
     // --- GESTION AUDIO (MP3 AMPLIFIÉS VIA WEBAUDIO & SYNTHÉ) ---
     function playSoundEffect(type) {
       try {
         if (masterVolume <= 0) return;
-        const ctx = getAudioContext();
 
         if (type.endsWith('.mp3')) {
-          const audio = new Audio(type);
-          audio.crossOrigin = "anonymous";
-          audio.volume = 1.0;
-
-          try {
-            const source = ctx.createMediaElementSource(audio);
-            const gainNode = ctx.createGain();
-            gainNode.gain.value = masterVolume * 2.2;
-
-            const compressor = ctx.createDynamicsCompressor();
-            compressor.threshold.setValueAtTime(-6, ctx.currentTime);
-            compressor.knee.setValueAtTime(12, ctx.currentTime);
-            compressor.ratio.setValueAtTime(8, ctx.currentTime);
-            compressor.attack.setValueAtTime(0.003, ctx.currentTime);
-            compressor.release.setValueAtTime(0.25, ctx.currentTime);
-
-            source.connect(gainNode);
-            gainNode.connect(compressor);
-            compressor.connect(ctx.destination);
-          } catch (webAudioErr) {
-            audio.volume = Math.min(1.0, masterVolume);
-          }
-
-          audio.play().catch(err => {
-            console.warn("Impossible de lire le MP3 :", err);
-          });
+          playMp3WithFallback(type);
           return;
         }
 
+        const ctx = getAudioContext();
+        if (!ctx) return;
         const now = ctx.currentTime;
 
         if (type === 'boxingGong') {
@@ -914,6 +977,7 @@
     }
 
     function testSound(selectId) {
+      unlockAppleAudio();
       const soundType = document.getElementById(selectId).value;
       playSoundEffect(soundType);
     }
@@ -993,7 +1057,7 @@
     }
 
     function toggleTimer() {
-      getAudioContext();
+      unlockAppleAudio();
       if (timerState === 'RUNNING') {
         pauseTimer();
       } else {
@@ -1002,6 +1066,7 @@
     }
 
     function startTimer() {
+      unlockAppleAudio();
       timerState = 'RUNNING';
       requestWakeLock();
 
